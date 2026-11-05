@@ -6,4 +6,4 @@
 
 
 
-#endif _Sale_HPP_
+#endif // !_Sale_HPP_

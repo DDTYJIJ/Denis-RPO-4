@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Denis RPO-4.vcxproj" />
+  <Project Path="Denis RPO-4.vcxproj" Id="e630873d-e356-46ea-98e3-8e3245d6afbc" />
 </Solution>

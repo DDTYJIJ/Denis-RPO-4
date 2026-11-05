@@ -10,4 +10,4 @@ void Getline(std::wstring& str);
 
 
 
-#endif _ServiceFuctional_HPP_
+#endif // !_ServiceFuctional_HPP_
