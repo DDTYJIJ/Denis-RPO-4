@@ -143,6 +143,7 @@
     <ClCompile Include="AutoRizator.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="ServiceFuctional.cpp" />
+    <ClCompile Include="Stroger.cpp" />
     <ClCompile Include="User.cpp" />
   </ItemGroup>
   <ItemGroup>

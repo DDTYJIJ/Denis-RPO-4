@@ -1,6 +1,7 @@
 #define NOMINMAX
 
 #include "AutoRizator.hpp"
+#include "Stroger.hpp"
 #include <io.h>	// _setmode, _filemo
 #include <fcntl.h> //_O_U16TEXT
 
@@ -15,8 +16,18 @@ int main()
 	_setmode(_fileno(stdout), _O_U16TEXT);
 	Start();
 
-	
+	delete[]userId;
+	delete[]loginArr;
+	delete[]passArr;
+	delete[]statusArr;
 
+	if (InStorageCreated)
+	{
+		delete[]userId;
+		delete[]loginArr;
+		delete[]passArr;
+		delete[]statusArr;
+	}
 
 	return 0;
 }

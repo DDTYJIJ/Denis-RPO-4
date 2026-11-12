@@ -3,6 +3,17 @@
 
 // ОСТАНОВИЛИСЬ ТУТ!
 
+#include "ServiceFunctional.hpp"
+
+extern size_t sizeSt;
+extern size_t* idArr;
+extern std::wstring* nameArr;
+extern size_t* coutArr;
+extern double* priceArr;
+
+extern bool InStorageCreated;
+
+void CreateStorage(int mode = 0);
 
 
 
