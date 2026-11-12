@@ -14,7 +14,8 @@ extern double* priceArr;
 extern bool InStorageCreated;
 
 void CreateStorage(int mode = 0);
-
+void ShowStorage(int mode = 0);
+void AddProduct();
 
 
 #endif // !_Stoger_HPP_

@@ -4,8 +4,15 @@
 #include <iostream>
 #include <string>
 #include <Windows.h>
+#include <iomanip>
 
 void Getline(std::wstring& str);
+
+inline void Err()
+{
+	std::wcout << L"Некорректный ввод\n\n";
+	Sleep(1500);
+}
 
 template<typename ArrType>
 void FillArray(ArrType* dynamiArr, ArrType* staticArr, size_t commonSize)

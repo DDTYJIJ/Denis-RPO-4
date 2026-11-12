@@ -3,6 +3,7 @@
 
 #include "ServiceFunctional.hpp"
 #include "User.hpp"
+#include "Stroger.hpp"
 
 #include <iostream>
 #include <string>
@@ -11,5 +12,8 @@
 
 void Start();
 bool Login();
+void SuperAdminMenu();
+void AdminMenu();
+void UserMenu();
 
 #endif // !_AutoRizator_HPP_
