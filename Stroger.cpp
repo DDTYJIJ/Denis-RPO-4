@@ -6,7 +6,7 @@ size_t* idArr = nullptr;
 std::wstring* nameArr = nullptr;
 size_t* countArr = nullptr;
 double* priceArr = nullptr;
-extern bool IsStrogeCreated;
+bool InStorageCreated = false;
 
 
 void CreateStorage(int mode)

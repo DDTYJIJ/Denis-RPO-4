@@ -8,7 +8,7 @@
 extern size_t sizeSt;
 extern size_t* idArr;
 extern std::wstring* nameArr;
-extern size_t* coutArr;
+extern size_t* countArr;
 extern double* priceArr;
 
 extern bool InStorageCreated;

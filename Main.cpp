@@ -2,6 +2,7 @@
 
 #include "AutoRizator.hpp"
 #include "Stroger.hpp"
+
 #include <io.h>	// _setmode, _filemo
 #include <fcntl.h> //_O_U16TEXT
 
