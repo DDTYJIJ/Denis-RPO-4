@@ -23,5 +23,9 @@ void AddProduct();
 void RemoveProduct();
 void ChangePrice();
 
+void ChangeStorage();
+void AddNewProduct();
+void ChangeProductName();
+
 #endif // !_Stoger_HPP_
 //admin
