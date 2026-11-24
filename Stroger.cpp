@@ -376,11 +376,11 @@ void ChangeStorage()
 		{
 			AddNewProduct();
 		}
-		else if (choose == L"2")
+		else if (choose == L"2" && sizeSt > 0)
 		{
 			ChangeProductName();
 		}
-		else if (choose == L"3")
+		else if (choose == L"3" && sizeSt > 0)
 		{
 			DeleteProduct();
 		}
@@ -394,6 +394,11 @@ void ChangeStorage()
 		}
 		else
 		{
+			if (sizeSt < 0)
+			{
+				std::wcout << L"\nСклад пуст\n\n";
+			}
+
 			Err();
 		}
 	}
