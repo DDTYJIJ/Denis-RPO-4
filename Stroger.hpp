@@ -3,7 +3,7 @@
 
 // ОСТАНОВИЛИСЬ ТУТ!
 
-#include "ServiceFunctional.hpp"
+#include "User.hpp"
 
 extern size_t sizeSt;
 extern size_t* idArr;
@@ -26,6 +26,8 @@ void ChangePrice();
 void ChangeStorage();
 void AddNewProduct();
 void ChangeProductName();
+void DeleteProduct();
+void ChangeMaxStorageLimits();
 
 #endif // !_Stoger_HPP_
 //admin

@@ -67,8 +67,7 @@ void ShowStorage(int mode)
 	if (mode == 0)
 	{
 		system("cls");
-		std::wcout << L"ID\t" << std::left << std::setw(40) << L"Название товара\t\t\t"
-			<< L"Кол-во\t" << L"Цена\n\n";
+		std::wcout << L"ID\t"<< L"Название товара\t\t\t" << L"Кол-во\t" << L"Цена\n\n";
 		for (size_t i = 0; i < sizeSt; i++)
 		{
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40) << nameArr[i]
@@ -120,6 +119,7 @@ void ShowStorage(int mode)
 	else if (mode == 4)
 	{
 		std::wstring chooseName;
+		
 		while(true)
 		{ 
 			system("cls");
@@ -382,11 +382,11 @@ void ChangeStorage()
 		}
 		else if (choose == L"3")
 		{
-			
+			DeleteProduct();
 		}
 		else if (choose == L"4")
 		{
-			
+			ChangeMaxStorageLimits();
 		}
 		else if (choose == L"0")
 		{
@@ -548,7 +548,95 @@ void AddNewProduct()
 
 void ChangeProductName()
 {
-	std::wcout << "";
+	std::wstring chooseName, chooseID, choose;
+	int id = 0;
+	while (true)
+	{
+		system("cls");
+
+		ShowStorage(4);
+
+		std::wcout << L"Введите название ID товара или\"exit\" для выхода: ";
+		Getline(chooseID);
+		if (chooseID == L"exit" || chooseID == L"Exit")
+		{
+			std::wcout << L"Отмена добавления нового товара\n\n";
+			Sleep(1500);
+			return;
+		}
+
+
+		if (IsNumber(chooseID))
+		{
+			id = std::stoi(chooseID) - 1;
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+
+		}
+		else
+		{
+			std::wcout << L"Введите новове название для товара\n";
+			Getline(chooseName);
+			if (chooseName.size() < 3 || chooseName.size() > 40)
+			{
+				std::wcout << L"Ошибка длины названия товара\n";
+				std::wcout << L"Допустимое значение от 3 до 40 символов\n";
+				std::wcout << L"Клд-во символов в названии вашего нового товара: \n"
+					<< chooseName.size() << L"\n\n";
+				Sleep(1600);
+				continue;
+			}
+			if (!IsNotSame(chooseName, nameArr, sizeSt))
+			{
+				std::wcout << L"Данный товар уже есть на складе\n\n";
+			}
+			else
+			{
+				while (true)
+				{
+					std::wcout << nameArr[id] << L"-----> " << chooseName << L"\n\n";
+					std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
+					Getline(choose);
+					if (choose == L"1")
+					{
+						std::wcout << L"Успешное изменение цены\n\n";
+						nameArr[id] = chooseName;
+						// :) 17 ноября 17:43
+						Sleep(1500);
+						break;
+					}
+					else if (choose == L"2")
+					{
+						std::wcout << L"Отмена изменения название " << nameArr[id] << L"\n";
+						Sleep(1500);
+						break;
+					}
+					else
+					{
+						Err();
+					}
+				}
+
+			}
+		}
+		
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	}
+
+
+
+
 
 
 	    //{
@@ -562,4 +650,75 @@ void ChangeProductName()
 		//	Sleep(1500);
 		//	return;
 		//}
+}
+
+void DeleteProduct()
+{
+	std::wstring chooseId, pass;
+	int id = 0;
+
+	while (true)
+	{
+		system("cls");
+		ShowStorage(4);
+
+		std::wcout << L"Введите название ID товара или\"exit\" для выхода: ";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение операции удаления товара\n\n";
+			Sleep(1500);
+			return;
+		}
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId) - 1;
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Подвердите удаление товара: " << nameArr[id]
+					<< L"\nВведите пароль Супер Администратора: ";
+				Getline(pass);
+				if (pass == passArr[0])
+				{
+					std::wcout << L"Удаление товара";
+					for (size_t i = 0; i < 3; i++)
+					{
+						Sleep(650);
+						std::wcout << L".";
+					}
+					Sleep(650);
+
+					currentStorageSize -= countArr[id];
+					ArrDeleteByIndex(idArr, sizeSt, id);
+					ArrDeleteByIndex(nameArr, sizeSt, id);					
+					ArrDeleteByIndex(countArr, sizeSt, id);
+					ArrDeleteByIndex(priceArr, sizeSt, id);
+					sizeSt--;
+					for (size_t i = 0; i < sizeSt; i++)
+					{
+						idArr[i] = i + 1;
+					}
+					// :) 24 Ноября 16:44
+
+					std::wcout << L"\n\nТовар успешно удалён\n\n";
+					Sleep(1500);
+					continue;
+				}
+				else
+				{
+					Err();
+				}
+			}
+		}
+	}
+}
+
+void ChangeMaxStorageLimits()
+{
+	std::wcout << L"\n\nВ процессе разработки\n\n";
+	Sleep(1500);
 }
