@@ -153,6 +153,9 @@
     <ClInclude Include="Stroger.hpp" />
     <ClInclude Include="User.hpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include=".clangformat" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
