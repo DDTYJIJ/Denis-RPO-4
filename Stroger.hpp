@@ -28,6 +28,7 @@ void AddNewProduct();
 void ChangeProductName();
 void DeleteProduct();
 void ChangeMaxStorageLimits();
+void DeleteAccount();
 
 #endif // !_Stoger_HPP_
 //admin

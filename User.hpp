@@ -30,5 +30,8 @@ void CreateNewAccounts();
 bool CheckLogin(const std::wstring& login);
 bool CheckPass(const std::wstring& pass);
 void CreateSet();
+void ChangePass();
+void ChangeStatus();
+
 
 #endif // !_User_HPP_
