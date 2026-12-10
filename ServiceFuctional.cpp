@@ -33,15 +33,17 @@ bool IsNotSame(const std::wstring& chooseName, std::wstring* nameArr, size_t nam
 			return false;
 		}
 	}
+	return true;
 }
 
 int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrSize)
 {
 	for (size_t i = 0; i < idArrSize; i++)
 	{
-		if (id == idArrCheck[i])
+		if (id == idArrCheck[i] - 1)
 		{
-			return false;
+			return i;
 		}
+		return -1;
 	}
 }

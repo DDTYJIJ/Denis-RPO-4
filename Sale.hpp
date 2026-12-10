@@ -17,5 +17,6 @@ extern double cashBox;
 
 void Selling();
 void PrintCheck(const double& totalSum);
+void CheckArrDeleter();
 
 #endif // !_Sale_HPP_

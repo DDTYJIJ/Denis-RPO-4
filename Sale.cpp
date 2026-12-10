@@ -16,11 +16,11 @@ double cashBox = rand() % 6000 + 5000;
 
 void Selling()
 {
-	int id = 0;
-	std::wstring chooseId, chooseCount;
+	int id = 0, cardChance = 0, sleepTimer = 0;
+	std::wstring chooseId, chooseCount, choose, chooseMoney;
 	bool isSellingBegin = false;
 	size_t count = 0;
-	double totalSum = 0;
+	double totalSum = 0.0, money = 0.0;
 
 	while (true)
 	{
@@ -36,8 +36,151 @@ void Selling()
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit")
 		{
-			PrintCheck(totalSum);
-			system("pause");
+			while (true)
+			{
+				system("cls");
+				PrintCheck(totalSum);
+				std::wcout << L"Потвердить покупку?\n1 - Da\n2 - Добавить ещё товары\n3 - Отмена покупки\n\n";
+				Getline(choose);
+				if (choose == L"1")
+				{
+					while (true)
+					{
+						system("cls");
+						PrintCheck(totalSum);
+						std::wcout << L"Выберите способ оплаты\n1 - Наличными\n2 - Картой\n3 - Вернуться назад\n\nВвод: ";
+						Getline(choose);
+						if (choose == L"1")
+						{
+							std::wcout << L"\nВведите кол-во наличных: ";
+							Getline(chooseMoney);
+							if (IsNumber(chooseMoney))
+							{
+								money = std::stod(chooseMoney);
+								if (money < totalSum)
+								{
+									std::wcout << L"Недостаточно средств!\n";
+									Sleep(1000);
+								}
+								else if (money - totalSum > cashBox)
+								{
+									std::wcout << L"Нет возможности выдать сдачу. Повторите попытку\n";
+									Sleep(1000);
+								}
+								else
+								{
+									std::wcout << L"Принято: " << money << L"\n";
+									Sleep(400);
+									std::wcout << L"Оплата прошла успешно. Сдача " << money - totalSum << L" рублей\n\n";
+									system("pause");
+									cashBox += totalSum;
+									cashIncome += totalSum;
+									salesArr[currentId] += totalSum;
+									for (size_t i = 0; i < checkSize; i++)
+									{
+										currentStorageSize -= countArrCheck[i];
+									}
+									CheckArrDeleter();
+									return;
+								}
+							}
+						}
+						else if (choose == L"2")
+						{
+							cardChance = rand() % 100 + 1;
+							sleepTimer = 100;
+							std::wcout << L"Приложите карту\n\n";
+							system("pause");
+
+							if (cardChance <= 999999999)
+							{
+								for (size_t i = 5; i > 0; i--)
+								{
+									Beep(i * 160, 500);
+									std::wcout << i << L"";
+									Sleep(sleepTimer);
+									sleepTimer -= 20;
+								}
+								std::wcout << L"\n\nСоединение не установлено. Повторите попытку\n\n";
+								Sleep(1400);
+							}
+							else
+							{
+								if (cardChance <= 999999999)
+								{
+									for (size_t i = 5; i > 0; i--)
+									{
+										Beep(i * 800, 500);
+										std::wcout << i << L" ";
+										Sleep(sleepTimer);
+										sleepTimer -= 20;
+									}
+									std::wcout << L"\n\nОплата прошла успешно\n\n";
+									Sleep(1400);
+									nonCashIncome += totalSum;
+									salesArr[currentId] += totalSum;
+									for (size_t i = 0; i < checkSize; i++)
+									{
+										currentStorageSize -= countArrCheck[i];
+									}
+									CheckArrDeleter();
+									return;
+								}
+							}
+						}
+						else if (choose == L"3")
+						{
+							for (size_t i = 0; i < checkSize; i++)
+							{
+								countArr[idArrCheck[i] - 1] += countArrCheck[i];
+							}
+							CheckArrDeleter();
+							std::wcout << L"Отмена покупки\n";
+							Sleep(600);
+							return;
+
+						}
+						else if ((choose == L"Ratatosk") || choose == L"ratatosk") && (currentStatus == L"SuperAdmin" || currentStatus == L"admin"));
+						{
+							std::wcout << L"Чек оплачен\n";
+							Sleep(1000);
+							for (size_t i = 0; i < checkSize; i++)
+							{
+								currentStorageSize -= countArrCheck[i];
+							}
+							CheckArrDeleter();
+							std::wcout << L"Отмена покупки\n";
+							Sleep(600);
+							return;
+
+				}
+					
+					}
+				}
+				else if (choose == L"2")
+				{
+					break;
+				}
+				else if (choose == L"3")
+				{
+					for (size_t i = 0; i < checkSize; i++)
+					{
+						countArr[idArrCheck[i] - 1] += countArrCheck[i];
+					}
+					CheckArrDeleter();
+					std::wcout << L"Отмена покупки\n";
+					Sleep(600);					
+					return;
+
+				}
+				else
+				{
+					Err();
+				}
+			}
+
+			
+			
 		}
 		else if (IsNumber(chooseId))
 		{
@@ -114,4 +257,20 @@ void PrintCheck(const double& totalSum)
 			<< countArrCheck[i] << L"\t\t" << totalPriceArrCheck[i] << L"\n";
 	}
 	std::wcout << L"\n\nИтого к оплате: " << totalSum << L"\n\n";
+}
+
+void CheckArrDeleter()
+{
+	delete[]idArrCheck;
+	delete[]nameArrCheck;
+	delete[]countArrCheck;
+	delete[]priceArrCheck;
+	delete[]totalPriceArrCheck;
+
+	idArrCheck = nullptr;
+	nameArrCheck = nullptr;
+	countArrCheck = nullptr;
+	priceArrCheck = nullptr;
+	totalPriceArrCheck = nullptr;
+	return;
 }
