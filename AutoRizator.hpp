@@ -4,6 +4,7 @@
 #include "ServiceFunctional.hpp"
 #include "User.hpp"
 #include "Stroger.hpp"
+#include "Sale.hpp"
 
 #include <iostream>
 #include <string>

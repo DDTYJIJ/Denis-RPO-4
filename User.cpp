@@ -589,7 +589,7 @@ void ChangeStatus()
 
 void DeleteAccount()
 {
-	std::wstring chooseId, choose, pass, verifyPass;
+	std::wstring chooseId, choose, verifyPass, pass;
 	int id = 0;
 
 	while (true)
@@ -631,7 +631,7 @@ void DeleteAccount()
 					std::wcout << L"Повторите ввод пароля: ";
 					Getline(verifyPass);
 
-					if (pass == passArr[currentId] && pass = verifyPass)
+					if (pass == passArr[id] and pass == verifyPass)
 					{
 						std::wcout << L"Удаление пользователя";
 						for (size_t i = 0; i < 3; i++)

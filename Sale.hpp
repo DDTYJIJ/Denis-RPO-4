@@ -4,7 +4,7 @@
 
 #include "Stroger.hpp"
 
-extern size_t checlSize;
+extern size_t checkSize;
 extern size_t* idArrCheck;
 extern std::wstring* nameArrCheck;
 extern size_t* countArrCheck;
@@ -16,6 +16,6 @@ extern double nonCashIncome;
 extern double cashBox;
 
 void Selling();
-
+void PrintCheck(const double& totalSum);
 
 #endif // !_Sale_HPP_

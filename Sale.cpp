@@ -1,6 +1,6 @@
 #include "Sale.hpp"
 
-size_t checlSize = 0;
+size_t checkSize = 0;
 size_t* idArrCheck = nullptr;
 std::wstring* nameArrCheck = nullptr;
 size_t* countArrCheck = nullptr;
@@ -12,17 +12,23 @@ double nonCashIncome = 0.0;
 double cashBox = rand() % 6000 + 5000;
 
 
+
+
 void Selling()
 {
 	int id = 0;
-	std::wstring chooseId;
+	std::wstring chooseId, chooseCount;
 	bool isSellingBegin = false;
+	size_t count = 0;
+	double totalSum = 0;
+
 	while (true)
 	{
 		ShowStorage();
 		std::wcout << L"Введите ID товара для покупки или \"exit\" для выхода: ";
 		Getline(chooseId);
-		if (chooseId == L"exit" || chooseId == L"Exit" && !isSellingBegin)
+
+		if ((chooseId == L"exit" || chooseId == L"Exit") && !isSellingBegin)
 		{
 			std::wcout << L"Выход без покупок\n\n";
 			Sleep(1500);
@@ -30,9 +36,8 @@ void Selling()
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit")
 		{
-			std::wcout << L"Выход без покупок\n\n";
-			Sleep(1500);
-			return;
+			PrintCheck(totalSum);
+			system("pause");
 		}
 		else if (IsNumber(chooseId))
 		{
@@ -44,75 +49,69 @@ void Selling()
 			else
 			{
 				// 8 Декобря 2026 18:21
-			}
-		}
-
-
-
-		else if (IsNumber(chooseId))
-		{
-			id = std::stoi(chooseId);
-			if (id < 1 || id > userSize - 1)
-			{
-				Err();
-			}
-			else if (currentStatus == L"Admin" && statusArr[id] == L"Admin")
-			{
-				std::wcout << L"Вы не можете удалить другого администратора\n\n";
-			}
-			else
-			{
-				while (true)
+				std::wcout << L"Введите кол-во товара для покупки или \"0\" для завершения покупок: ";
+				Getline(chooseCount);
+				if (IsNumber(chooseCount))
 				{
-					system("cls");
-					std::wcout << L" удаление пользователя: " << loginArr[id]
-						<< L"\nВведите свой пароль или \"exit\" для выхода: ";
-					Getline(pass);
-					if (pass == L"exit" || pass == L"Exit")
+					count = std::stoull(chooseCount);
+					if (count < 1 || count > countArr[id])
 					{
-						std::wcout << L"Отмена удаление пользователя\n\n";
-						Sleep(1500);
-						return;
-					}
-					std::wcout << L"Повторите ввод пароля: ";
-					Getline(verifyPass);
-
-					if (pass == passArr[currentId] && pass = verifyPass)
-					{
-						std::wcout << L"Удаление пользователя";
-						for (size_t i = 0; i < 3; i++)
-						{
-							Sleep(650);
-							std::wcout << L".";
-						}
-						Sleep(650);
-
-						ArrDeleteByIndex(userId, userSize, id);
-						ArrDeleteByIndex(loginArr, userSize, id);
-						ArrDeleteByIndex(passArr, userSize, id);
-						ArrDeleteByIndex(statusArr, userSize, id);
-						ArrDeleteByIndex(fineArr, userSize, id);
-						ArrDeleteByIndex(salesArr, userSize, id);
-						userSize--;
-						for (size_t i = id; i < userSize; i++)
-						{
-							userId[i] = i + 1;
-						}
-						if (id < currentId)
-						{
-							currentId--;
-						}
-
-						std::wcout << L"\n\nАккаунт удалён\n\n";
-						Sleep(1500);
-						continue;
+						std::wcout << L"Ошибка кол-во. Осталось на складе: " << countArr[id] << L"\n";
+						Sleep(1300);
 					}
 					else
 					{
-						Err();
+						int checkId = IsNotSame(id, idArrCheck, checkSize);
+						if (checkId < 0)
+						{
+							ArrPuchBack(idArrCheck, checkSize);
+							ArrPuchBack(nameArrCheck, checkSize);
+							ArrPuchBack(priceArrCheck, checkSize);
+							ArrPuchBack(countArrCheck, checkSize);
+							ArrPuchBack(totalPriceArrCheck, checkSize);
+
+							checkSize++;
+
+							idArrCheck[checkSize - 1] = idArr[id];
+							nameArrCheck[checkSize - 1] = nameArr[id];
+							countArrCheck[checkSize - 1] = count;
+							priceArrCheck[checkSize - 1] = priceArr[id];
+							totalPriceArrCheck[checkSize - 1] = count * priceArr[id];
+							countArr[id] -= count;
+							totalSum += count + priceArr[id];
+						}
+						else
+						{
+							countArrCheck[checkId] += count;
+							totalPriceArrCheck[checkId] += count * priceArr[id];
+							countArr[id] -= count;
+							totalSum += count + priceArr[id];
+						}
+
+						std::wcout << L"Товар добавлен в чек\n";
+						Sleep(700);
+						if (!isSellingBegin)
+						{
+							isSellingBegin = true;
+						}
 					}
 				}
 			}
 		}
 	}
+}
+
+
+void PrintCheck(const double& totalSum)
+{
+	std::wcout << L"№ ID\t" << std::left << std::setw(40) << L"Название товара\t\t" <<
+		L"Цена за ед. \t" << L"Кол-во\t\t" << L"Итого\n\n";
+
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		std::wcout << i + 1 << L"  " << idArrCheck[i] << L"\t" << std::left << std::setw(40) << nameArrCheck[i]
+			<< L"\t" << std::fixed << std::setprecision(2) << priceArrCheck[i] << L"\t\t"
+			<< countArrCheck[i] << L"\t\t" << totalPriceArrCheck[i] << L"\n";
+	}
+	std::wcout << L"\n\nИтого к оплате: " << totalSum << L"\n\n";
 }
