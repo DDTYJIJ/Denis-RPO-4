@@ -625,24 +625,9 @@ void ChangeProductName()
 				}
 
 			}
-		}
-		
-	
-		
-	
-	
-	
-	
-	
-	
-	
+		}	
 	
 	}
-
-
-
-
-
 
 	    //{
 		//system("cls");

@@ -44,7 +44,7 @@ int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrSize)
 		{
 			return i;
 		}
-		return -1;
 	}
+	return -1;
 }
 

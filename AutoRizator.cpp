@@ -124,7 +124,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"2") // Показать склад
 		{
-			ShowStorage();
+			ShowStorage(); system("pause");
 		}
 		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
 		{
