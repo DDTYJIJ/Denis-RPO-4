@@ -119,8 +119,6 @@ void CreateNewAccounts()
 {
 	std::wstring chooseLogin, choosePass, chooseStatus, choose;
 
-	while (true)
-	{
 		while (true)
 		{
 			system("cls");
@@ -136,15 +134,11 @@ void CreateNewAccounts()
 			if (CheckLogin(chooseLogin))
 			{
 				break;
-			}
-
+			}		
 		}
-	}
 
 	while (true)
 	{
-		while (true)
-		{
 			system("cls");
 
 			std::wcout << L"Введите новый пароль или\"exit\" для выхода: ";
@@ -160,13 +154,10 @@ void CreateNewAccounts()
 				break;
 			}
 
-		}
 	}
 
 	while (true)
 	{
-		while (true)
-		{
 			system("cls");
 
 			std::wcout << L"Введите роль для нового пользователя или\"exit\" для выхода\n\n";
@@ -203,8 +194,6 @@ void CreateNewAccounts()
 			{
 				Err();
 			}
-
-		}
 	}
 
 	while (true)
@@ -319,7 +308,7 @@ bool CheckPass(const std::wstring& pass)
 			Sleep(1400);
 			return false;
 		}
-		if (!std::iswdigit(pass[i]) && numberCount < 5)
+		if (std::iswdigit(pass[i]) && numberCount < 2)
 		{
 			numberCount++;
 		}

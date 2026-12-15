@@ -67,18 +67,18 @@ void ShowStorage(int mode)
 	if (mode == 0)
 	{
 		system("cls");
-		std::wcout << L"ID\t"<< L"Название товара\t\t\t" << L"Кол-во\t" << L"Цена\n\n";
+		std::wcout << L"ID\t" << L"Название товара\t\t\t" << L"Кол-во\t" << L"Цена\n\n";
 		for (size_t i = 0; i < sizeSt; i++)
 		{
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40) << nameArr[i]
 				<< L"\t\t" << countArr[i] << L"\t" << std::setprecision(2) << priceArr[i] << L"\n";
 		}
 		std::wcout << L"\n\n";
-		
+
 	}
 	else if (mode == 1)
 	{
-			system("cls");
+		system("cls");
 		std::wcout << L"ID\t" << std::left << std::setw(40) << L"Название товара\t\t\t"
 			<< L"Кол-во\n\n";
 		for (size_t i = 0; i < sizeSt; i++)
@@ -118,25 +118,21 @@ void ShowStorage(int mode)
 	}
 	else if (mode == 4)
 	{
-		std::wstring chooseName;
-		
-		while(true)
-		{ 
-			system("cls");
-			
-			ShowStorage(4);
 
-			std::wcout << L"ID\t" << std::left << std::setw(40) << L"Название товара\t\t\t"
-				<< L"Кол-во\t" << L"Цена\n\n";
-			for (size_t i = 0; i < sizeSt; i++)
-			{
-				std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40) << nameArr[i]
+
+		system("cls");
+
+		std::wcout << L"ID\t" << std::left << std::setw(40) << L"Название товара\t\t\t"
+			<< L"Кол-во\t" << L"Цена\n\n";
+		for (size_t i = 0; i < sizeSt; i++)
+		{
+			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40) << nameArr[i]
 				<< L"\t\t" << countArr[i] << L"\t" << std::setprecision(2) << priceArr[i] << L"\n";
-			}
-			std::wcout << L"\n\n";
-			system("pause");
-			}
+		}
+		std::wcout << L"\n\n";
+		system("pause");
 	}
+
 	else
 	{
 		std::wcerr << L"_SGOW_STORAGE_MODE_NOT_FOND_\n\n";
@@ -578,54 +574,54 @@ void ChangeProductName()
 			{
 				Err();
 			}
-
-		}
-		else
-		{
-			std::wcout << L"Введите новове название для товара\n";
-			Getline(chooseName);
-			if (chooseName.size() < 3 || chooseName.size() > 40)
-			{
-				std::wcout << L"Ошибка длины названия товара\n";
-				std::wcout << L"Допустимое значение от 3 до 40 символов\n";
-				std::wcout << L"Клд-во символов в названии вашего нового товара: \n"
-					<< chooseName.size() << L"\n\n";
-				Sleep(1600);
-				continue;
-			}
-			if (!IsNotSame(chooseName, nameArr, sizeSt))
-			{
-				std::wcout << L"Данный товар уже есть на складе\n\n";
-			}
 			else
 			{
-				while (true)
+				std::wcout << L"Введите новове название для товара\n";
+				Getline(chooseName);
+				if (chooseName.size() < 3 || chooseName.size() > 40)
 				{
-					std::wcout << nameArr[id] << L"-----> " << chooseName << L"\n\n";
-					std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
-					Getline(choose);
-					if (choose == L"1")
-					{
-						std::wcout << L"Успешное изменение цены\n\n";
-						nameArr[id] = chooseName;
-						// :) 17 ноября 17:43
-						Sleep(1500);
-						break;
-					}
-					else if (choose == L"2")
-					{
-						std::wcout << L"Отмена изменения название " << nameArr[id] << L"\n";
-						Sleep(1500);
-						break;
-					}
-					else
-					{
-						Err();
-					}
+					std::wcout << L"Ошибка длины названия товара\n";
+					std::wcout << L"Допустимое значение от 3 до 40 символов\n";
+					std::wcout << L"Клд-во символов в названии вашего нового товара: \n"
+						<< chooseName.size() << L"\n\n";
+					Sleep(1600);
+					continue;
 				}
+				if (!IsNotSame(chooseName, nameArr, sizeSt))
+				{
+					std::wcout << L"Данный товар уже есть на складе\n\n";
+				}
+				else
+				{
+					while (true)
+					{
+						std::wcout << nameArr[id] << L"-----> " << chooseName << L"\n\n";
+						std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
+						Getline(choose);
+						if (choose == L"1")
+						{
+							std::wcout << L"Успешное изменение цены\n\n";
+							nameArr[id] = chooseName;
+							// :) 17 ноября 17:43
+							Sleep(1500);
+							break;
+						}
+						else if (choose == L"2")
+						{
+							std::wcout << L"Отмена изменения название " << nameArr[id] << L"\n";
+							Sleep(1500);
+							break;
+						}
+						else
+						{
+							Err();
+						}
+					}
 
+				}
 			}
-		}	
+		}
+			
 	
 	}
 
