@@ -32,6 +32,6 @@ bool CheckPass(const std::wstring& pass);
 void CreateSet();
 void ChangePass();
 void ChangeStatus();
-
+void ChangeFine();
 
 #endif // !_User_HPP_

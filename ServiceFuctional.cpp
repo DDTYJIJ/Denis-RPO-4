@@ -47,3 +47,4 @@ int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrSize)
 		return -1;
 	}
 }
+

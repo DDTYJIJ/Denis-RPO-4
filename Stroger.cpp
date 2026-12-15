@@ -386,7 +386,7 @@ void ChangeStorage()
 		}
 		else if (choose == L"4")
 		{
-			ChangeMaxStorageLimits();
+			ChangeStorageLimits();
 		}
 		else if (choose == L"0")
 		{
@@ -722,8 +722,58 @@ void DeleteProduct()
 	}
 }
 
-void ChangeMaxStorageLimits()
+void ChangeStorageLimits()
 {
-	std::wcout << L"\n\nВ процессе разработки\n\n";
-	Sleep(1500);
+	std::wstring choose, chooseSize;
+	size_t size = 0;
+	int id = 0;
+	double fine = 0.0;
+	while (true)
+	{
+		system("cls");
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+		std::wcout << L"Текущий размер склада: " << maxStorageSize << L"\n\n";
+		std::wcout << L"Введите новый размер склада или \"exit\" для выхода\n";
+		ShowUsers(1);
+		std::wcout << L"Введите ID пользователя или\"exit\" для выхода: ";
+		Getline(chooseSize);
+		if (chooseSize == L"exit" || chooseSize == L"Exit")
+		{
+			std::wcout << L"Отмена выдачи штрафа\n\n";
+			Sleep(1500);
+			return;
+		}
+		if (IsNumber(chooseSize))
+		{
+			size = std::stoi(chooseSize);
+			if (size < currentStorageSize || size > 100000)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"'Ввежите пароль для подтверждения: ";
+				Getline(chooseSize);
+				if (choose == passArr[0])
+				{
+					maxStorageSize = size;
+					std::wcout << L"Успешно\n";
+					Sleep(1200);
+				}
+				else
+				{
+					Err();
+				}
+
+			}
+
+		}
+
+	}
 }
+

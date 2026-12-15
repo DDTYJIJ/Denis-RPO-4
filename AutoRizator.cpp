@@ -15,7 +15,8 @@ void Start()
 			}
 			else if (currentStatus == L"Admin")
 			{
-				std::wcout << L"Admin menu не сделано\n";
+				CreateStorage();
+				
 			}
 			else if (currentStatus == L"User")
 			{
@@ -73,6 +74,31 @@ bool Login()
 	return false;
 }
 
+bool Logout()
+{
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+		std::wcout << L"Для потверждения выхода введите свой пароль или \"exit\" для возврата в меню: ";
+		Getline(choose);
+		if (choose == L"exit" || choose == L"Exit")
+		{
+			return false;
+		}
+		else if (choose == passArr[currentId] || choose == passArr[0])
+		{
+			return true;
+		}
+		else
+		{
+			Err();
+		}
+
+
+	}
+}
+
 void SuperAdminMenu()
 {
 	std::wstring choose;
@@ -92,7 +118,7 @@ void SuperAdminMenu()
 		std::wcout << L"Ввод: ";
 		Getline(choose);
 
-		if (choose == L"1")
+		if (choose == L"1" && sizeSt > 0)
 		{
 			Selling();
 		}
@@ -100,7 +126,7 @@ void SuperAdminMenu()
 		{
 			ShowStorage();
 		}
-		else if (choose == L"3") // Пополнить товары
+		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
 		{
 			AddProduct();
 		}
@@ -108,7 +134,7 @@ void SuperAdminMenu()
 		{
 			RemoveProduct();
 		}
-		else if (choose == L"5")
+		else if (choose == L"5" && sizeSt > 0)
 		{
 			ChangePrice();
 		}
@@ -122,7 +148,14 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"8")
 		{
-
+			ShowIncome();
+		}
+		else if (choose == L"0")
+		{
+			if (Logout)
+			{
+				break;
+			}
 		}
 		else
 		{
@@ -131,4 +164,98 @@ void SuperAdminMenu()
 	}
 }
 
+void Admin()
+{
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+
+		std::wcout << L"1. Начать продажу\n";
+		std::wcout << L"2. Показать склад\n";
+		std::wcout << L"3. Пополнить товары\n";
+		std::wcout << L"4. Списать товары\n";
+		std::wcout << L"5. Редактировать сотрудников\n";
+		std::wcout << L"6. Отчёт о прибыли\n";
+		std::wcout << L"0 Выход\n\n";
+		std::wcout << L"Ввод: ";
+		Getline(choose);
+
+		if (choose == L"1" && sizeSt > 0)
+		{
+			Selling();
+		}
+		else if (choose == L"2") // Показать склад
+		{
+			ShowStorage();
+		}
+		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
+		{
+			AddProduct();
+		}
+		else if (choose == L"4" && sizeSt > 0)
+		{
+			RemoveProduct();
+		}
+		else if (choose == L"5")
+		{
+			ChangeAccounts();
+		}
+		else if (choose == L"6")
+		{
+			ShowIncome();
+		}
+		else if (choose == L"0")
+		{
+			if (Logout)
+			{
+				break;
+			}
+		}
+		else
+		{
+			Err();
+		}
+	}
+}
+
+void User()
+{
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+
+		std::wcout << L"1. Начать продажу\n";
+		std::wcout << L"2. Показать склад\n";
+		std::wcout << L"3. Отчёт о прибыли\n";
+		std::wcout << L"4 Выход\n\n";
+		std::wcout << L"Ввод: ";
+		Getline(choose);
+
+		if (choose == L"1" && sizeSt > 0)
+		{
+			Selling();
+		}
+		else if (choose == L"2") // Показать склад
+		{
+			ShowStorage();
+		}
+		else if (choose == L"3")
+		{
+			ShowIncome();
+		}
+		else if (choose == L"4")
+		{
+			if (Logout)
+			{
+				break;
+			}
+		}
+		else
+		{
+			Err();
+		}
+	}
+}
 // снаряжение для барбекю

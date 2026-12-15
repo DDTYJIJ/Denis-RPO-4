@@ -140,7 +140,7 @@ void Selling()
 							return;
 
 						}
-						else if ((choose == L"Ratatosk") || choose == L"ratatosk") && (currentStatus == L"SuperAdmin" || currentStatus == L"admin"));
+						else if ((choose == L"Ratatosk") || choose == L"ratatosk" && currentStatus == L"SuperAdmin" || currentStatus == L"admin");
 						{
 							std::wcout << L"Чек оплачен\n";
 							Sleep(1000);
@@ -273,4 +273,17 @@ void CheckArrDeleter()
 	priceArrCheck = nullptr;
 	totalPriceArrCheck = nullptr;
 	return;
+}
+
+void ShowIncome()
+{
+	system("cls");
+	std::wcout << L"Наличные в кассе: " << cashBox << L"\n";
+	std::wcout << L"Доход за безналичный расчёт: " << nonCashIncome << L"\n";
+	std::wcout << L"Доход за наличный расчёт: " << cashIncome  << L"\n\n";
+	std::wcout << L"Ваши продажи: " << salesArr[currentId] << L"\n";
+	std::wcout << L"Ваша премия: " << salesArr[currentId] * 0.00000001<< L"\n";
+	std::wcout << L"Ваши штрафы: " << fineArr[currentId] << L"\n\n";
+	std::wcout << L"Общий доход смены: " << cashIncome + nonCashIncome << L"\n\n";
+	system("pause");
 }

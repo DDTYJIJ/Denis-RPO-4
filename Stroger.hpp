@@ -5,6 +5,7 @@
 
 #include "User.hpp"
 
+
 extern size_t sizeSt;
 extern size_t* idArr;
 extern std::wstring* nameArr;
@@ -27,7 +28,7 @@ void ChangeStorage();
 void AddNewProduct();
 void ChangeProductName();
 void DeleteProduct();
-void ChangeMaxStorageLimits();
+void ChangeStorageLimits();
 void DeleteAccount();
 
 #endif // !_Stoger_HPP_
