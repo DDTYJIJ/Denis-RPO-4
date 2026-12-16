@@ -16,11 +16,12 @@ void Start()
 			else if (currentStatus == L"Admin")
 			{
 				CreateStorage();
-				
+				AdminMenu();
 			}
 			else if (currentStatus == L"User")
 			{
-				std::wcout << L"Admin menu не сделано\n";
+				CreateStorage();
+				UserMenu();
 			}
 			else
 			{
@@ -43,7 +44,7 @@ bool Login()
 	while (true)
 	{
 		system("cls");
-		std::wcout << L"\n\n\n\t\t\tДобро пожаловать!\n\n\t\t\tЕдим-Ад";
+		std::wcout << L"\n\n\n\t\t\tДобро пожаловать!\n\n\t\t\tЕдим-Ад\n\n";
 		std::wcout << L"Введите логин или \"exit\" для выхода: ";
 		Getline(login);
 		if (login == L"exit" || login == L"Exit")
@@ -55,7 +56,7 @@ bool Login()
 			std::wcout << L"Введите пароль: ";
 			Getline(pass);
 			for (size_t i = 0; i < userSize; i++)
-			{ 
+			{
 				if (login == loginArr[i] && pass == passArr[i])
 				{
 					std::wcout << L"Добро пожаловать " << loginArr[i] << L"\n";
@@ -105,7 +106,7 @@ void SuperAdminMenu()
 	while (true)
 	{
 		system("cls");
-		
+
 		std::wcout << L"1. Начать продажу\n";
 		std::wcout << L"2. Показать склад\n";
 		std::wcout << L"3. Пополнить товары\n";
@@ -152,7 +153,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"0")
 		{
-			if (Logout)
+			if (Logout())
 			{
 				break;
 			}
@@ -164,7 +165,7 @@ void SuperAdminMenu()
 	}
 }
 
-void Admin()
+void AdminMenu()
 {
 	std::wstring choose;
 	while (true)
@@ -188,6 +189,7 @@ void Admin()
 		else if (choose == L"2") // Показать склад
 		{
 			ShowStorage();
+			system("pause");
 		}
 		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
 		{
@@ -207,7 +209,7 @@ void Admin()
 		}
 		else if (choose == L"0")
 		{
-			if (Logout)
+			if (Logout())
 			{
 				break;
 			}
@@ -219,7 +221,7 @@ void Admin()
 	}
 }
 
-void User()
+void UserMenu()
 {
 	std::wstring choose;
 	while (true)
@@ -240,6 +242,7 @@ void User()
 		else if (choose == L"2") // Показать склад
 		{
 			ShowStorage();
+			system("pause");
 		}
 		else if (choose == L"3")
 		{
@@ -247,7 +250,7 @@ void User()
 		}
 		else if (choose == L"4")
 		{
-			if (Logout)
+			if (Logout())
 			{
 				break;
 			}

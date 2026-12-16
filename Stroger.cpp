@@ -16,38 +16,38 @@ double maxPrice = 9999999;
 
 void CreateStorage(int mode)
 {
-	if(mode == 0 && !InStorageCreated)
-	{ 
-	const size_t staticSize = 10;
-
-	size_t idArrStatic[staticSize]{ 1,2,3,4,5,6,7,8,9,10 };
-	std::wstring nameArrStatic[staticSize]
+	if (mode == 0 && !InStorageCreated)
 	{
-		L"Шампуры из детей", L"Мангалы для гоев", L"Контейнеры обмазаные салом",
-		L"Приправы острее шуток про религию", L"Библия о готовке мяса/людей",
-		L"Угли чернее Нигерии", L"Мусорные пакеты Индия", L"Курица/Блондинка",
-		L"Набор ухода за мангалом", L"Табуретка, мыло и веревка(КРЕПКАЯ)"
-	};
-	size_t countArrStatic[staticSize]{12, 2, 44, 17, 43, 2, 74, 32, 58, 15};
-	double priceArrStatic[staticSize]{ 66, 6666, 66, 666, 666, 666, 666, 66, 66, 66 };
-	
-	sizeSt = staticSize;
-	idArr = new size_t[sizeSt];
-	nameArr = new std::wstring[sizeSt];
-	countArr = new size_t[sizeSt];
-	priceArr = new double[sizeSt];
+		const size_t staticSize = 10;
 
-	FillArray(idArr, idArrStatic, sizeSt);
-	FillArray(nameArr, nameArrStatic, sizeSt);
-	FillArray(countArr, countArrStatic, sizeSt);
-	FillArray(priceArr, priceArrStatic, sizeSt);
+		size_t idArrStatic[staticSize]{ 1,2,3,4,5,6,7,8,9,10 };
+		std::wstring nameArrStatic[staticSize]
+		{
+			L"Шампуры из детей", L"Мангалы для гоев", L"Контейнеры обмазаные салом",
+			L"Приправы острее шуток про религию", L"Библия о готовке мяса/людей",
+			L"Угли чернее Нигерии", L"Мусорные пакеты Индия", L"Курица/Блондинка",
+			L"Набор ухода за мангалом", L"Табуретка, мыло и веревка(КРЕПКАЯ)"
+		};
+		size_t countArrStatic[staticSize]{ 12, 2, 44, 17, 43, 2, 74, 32, 58, 15 };
+		double priceArrStatic[staticSize]{ 66, 6666, 66, 666, 666, 666, 666, 66, 66, 66 };
 
-	for(size_t i = 0; i < sizeSt; i++)
-	{
-		currentStorageSize += countArrStatic[i];
-	}
-	
-	InStorageCreated = true;
+		sizeSt = staticSize;
+		idArr = new size_t[sizeSt];
+		nameArr = new std::wstring[sizeSt];
+		countArr = new size_t[sizeSt];
+		priceArr = new double[sizeSt];
+
+		FillArray(idArr, idArrStatic, sizeSt);
+		FillArray(nameArr, nameArrStatic, sizeSt);
+		FillArray(countArr, countArrStatic, sizeSt);
+		FillArray(priceArr, priceArrStatic, sizeSt);
+
+		for (size_t i = 0; i < sizeSt; i++)
+		{
+			currentStorageSize += countArrStatic[i];
+		}
+
+		InStorageCreated = true;
 
 	}
 	else if (mode == 1)
@@ -151,63 +151,63 @@ void AddProduct()
 		ShowStorage(1);
 		std::wcout << L"Введите ID товара или \"exit\" для выхода: ";
 		Getline(chooseId);
-			if (chooseId == L"exit" || chooseId == L"Exit")
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение операции пополнения товара\n\n";
+			Sleep(1500);
+			return;
+		}
+		else if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId) - 1;
+			if (id < 0 || id > sizeSt - 1)
 			{
-				std::wcout << L"Завершение операции пополнения товара\n\n";
-				Sleep(1500);
-				return;
+				Err();
 			}
-			else if (IsNumber(chooseId))
+			else
 			{
-				id = std::stoi(chooseId) - 1;
-				if (id < 0 || id > sizeSt - 1)
+				std::wcout << L"Введите кол-во товара для пополнения: ";
+				Getline(chooseCount);
+				if (IsNumber(chooseCount))
 				{
-					Err();
-				}
-				else
-				{
-					std::wcout << L"Введите кол-во товара для пополнения: ";
-					Getline(chooseCount);
-					if (IsNumber(chooseCount))
+					count = std::stoull(chooseCount);
+					if (count < 0 || count > maxStorageSize - currentStorageSize)
 					{
-						count = std::stoull(chooseCount);
-						if (count < 0 || count > maxStorageSize - currentStorageSize)
+						std::wcout << L"Некорректное кол-во! На складе осталось " <<
+							maxStorageSize - currentStorageSize << L"свободных мест \n\n";
+						Sleep(2000);
+					}
+					else
+					{
+						while (true)
 						{
-							std::wcout << L"Некорректное кол-во! На складе осталось " <<
-								maxStorageSize - currentStorageSize << L"свободных мест \n\n";
-							Sleep(2000);
-						}
-						else
-						{
-							while (true)
+							std::wcout << nameArr[id] << L"\t" << countArr[id] << L" ----->"
+								<< countArr[id] + count << L"\n\n";
+							std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
+							Getline(choose);
+							if (choose == L"1")
 							{
-								std::wcout << nameArr[id] << L"\t" << countArr[id] << L" ----->"
-									<< countArr[id] + count << L"\n\n";
-								std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
-								Getline(choose);
-								if (choose == L"1")
-								{
-									std::wcout << L"Товар успешно пополнен \n\n";
-									countArr[id] += count;
-									currentStorageSize += count;
-									Sleep(1500);
-									break;
-								}
-								else if (choose == L"2")
-								{
-									std::wcout << L"Отмена пополнения " << nameArr[id] << L"\n";
-									Sleep(1500);
-									break;
-								}
-								else
-								{
-									Err();
-								}
+								std::wcout << L"Товар успешно пополнен \n\n";
+								countArr[id] += count;
+								currentStorageSize += count;
+								Sleep(1500);
+								break;
 							}
-						}					
+							else if (choose == L"2")
+							{
+								std::wcout << L"Отмена пополнения " << nameArr[id] << L"\n";
+								Sleep(1500);
+								break;
+							}
+							else
+							{
+								Err();
+							}
+						}
 					}
 				}
 			}
+		}
 	}
 }
 
@@ -496,7 +496,7 @@ void AddNewProduct()
 					break;
 				}
 			}
-			
+
 		}
 
 		while (true)
@@ -621,21 +621,21 @@ void ChangeProductName()
 				}
 			}
 		}
-			
-	
+
+
 	}
 
-	    //{
-		//system("cls");
+	//{
+	//system("cls");
 
-		//std::wcout << L"Введите название нового товара или\"exit\" для выхода: ";
-		//Getline(chooseName);
-		//if (chooseName == L"exit" || chooseName == L"Exit")
-		//{
-		//	std::wcout << L"Отмена добавления нового товара\n\n";
-		//	Sleep(1500);
-		//	return;
-		//}
+	//std::wcout << L"Введите название нового товара или\"exit\" для выхода: ";
+	//Getline(chooseName);
+	//if (chooseName == L"exit" || chooseName == L"Exit")
+	//{
+	//	std::wcout << L"Отмена добавления нового товара\n\n";
+	//	Sleep(1500);
+	//	return;
+	//}
 }
 
 void DeleteProduct()
@@ -680,7 +680,7 @@ void DeleteProduct()
 
 					currentStorageSize -= countArr[id];
 					ArrDeleteByIndex(idArr, sizeSt, id);
-					ArrDeleteByIndex(nameArr, sizeSt, id);					
+					ArrDeleteByIndex(nameArr, sizeSt, id);
 					ArrDeleteByIndex(countArr, sizeSt, id);
 					ArrDeleteByIndex(priceArr, sizeSt, id);
 					sizeSt--;
@@ -719,27 +719,25 @@ void ChangeStorageLimits()
 			return;
 		}
 		std::wcout << L"Текущий размер склада: " << maxStorageSize << L"\n\n";
-		std::wcout << L"Введите новый размер склада или \"exit\" для выхода\n";
-		ShowUsers(1);
-		std::wcout << L"Введите ID пользователя или\"exit\" для выхода: ";
+		std::wcout << L"Введите новый размер склада или \"exit\" для выхода: ";
 		Getline(chooseSize);
 		if (chooseSize == L"exit" || chooseSize == L"Exit")
 		{
-			std::wcout << L"Отмена выдачи штрафа\n\n";
+			std::wcout << L"Отмена изменения размера склада\n\n";
 			Sleep(1500);
 			return;
 		}
-		if (IsNumber(chooseSize))
+		if (IsNumber(chooseSize) && chooseSize.size() <= 6)
 		{
-			size = std::stoi(chooseSize);
+			size = std::stoul(chooseSize);
 			if (size < currentStorageSize || size > 100000)
 			{
 				Err();
 			}
 			else
 			{
-				std::wcout << L"'Ввежите пароль для подтверждения: ";
-				Getline(chooseSize);
+				std::wcout << L"Введите пароль SuperAdmin для подтверждения: ";
+				Getline(choose);
 				if (choose == passArr[0])
 				{
 					maxStorageSize = size;
@@ -757,4 +755,3 @@ void ChangeStorageLimits()
 
 	}
 }
-

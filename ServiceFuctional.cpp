@@ -14,7 +14,7 @@ bool IsNumber(const std::wstring& str)
 	}
 	for (size_t i = 0; i < str.size(); i++)
 	{
-		if (!std::isdigit(str[i]))
+		if (str[i] < L'0' || str[i] > L'9')
 		{
 			std::wcout << L"Введённые данные не являются числом\n\n";
 			Sleep(1500);
@@ -47,4 +47,3 @@ int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrSize)
 	}
 	return -1;
 }
-
