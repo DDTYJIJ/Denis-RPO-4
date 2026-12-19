@@ -22,8 +22,6 @@ std::unordered_set<wchar_t> loginSymbols;
 std::unordered_set<wchar_t> passSymbols;
 bool isSetCreated = false;
 
-// mode 0 - полная таблица с паролями (пароли видит только SuperAdmin, остальным они скрыты)
-// mode 1 - таблица без паролей (для экранов, где нужно выбрать сотрудника по ID)
 void ShowUsers(int mode)
 {
 	system("cls");
@@ -111,8 +109,6 @@ void ChangeAccounts()
 	}
 
 }
-
-
 
 void CreateNewAccounts()
 {
@@ -346,10 +342,8 @@ bool CheckPass(const std::wstring& pass)
 	}
 }
 
-
 void CreateSet()
 {
-	// Логин: только буквы и цифры. Пароль: буквы, цифры и спецсимволы.
 	for (wchar_t i = L'0'; i <= L'9'; i++)
 	{
 		loginSymbols.insert(i);
@@ -372,7 +366,6 @@ void CreateSet()
 	isSetCreated = true;
 }
 
-
 void ChangePass()
 {
 	std::wstring chooseId, choose, currentPass, newPass, verifyPass;
@@ -384,7 +377,6 @@ void ChangePass()
 		Sleep(1200);
 		return;
 	}
-	// SuperAdmin может менять пароль всем, Admin - всем, кроме SuperAdmin
 	const size_t minId = (currentStatus == L"SuperAdmin") ? 0 : 1;
 
 	while (true)
@@ -656,7 +648,6 @@ void DeleteAccount()
 				ArrDeleteByIndex(salesArr, userSize, id);
 				userSize--;
 
-				// ID должен совпадать с индексом в массивах
 				for (size_t i = id; i < userSize; i++)
 				{
 					userId[i] = i;

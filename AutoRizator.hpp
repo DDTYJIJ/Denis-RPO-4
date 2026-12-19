@@ -10,6 +10,7 @@
 #include <string>
 #include <Windows.h>
 
+typedef void (*MenuAction)();
 
 void Start();
 bool Login();

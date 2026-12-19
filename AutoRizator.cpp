@@ -1,6 +1,5 @@
 #include "AutoRizator.hpp"
 
-
 void Start()
 {
 	srand(time(NULL));
@@ -44,7 +43,7 @@ bool Login()
 	while (true)
 	{
 		system("cls");
-		std::wcout << L"\n\n\n\t\t\tДобро пожаловать!\n\n\t\t\tЕдим-Ад\n\n";
+		std::wcout << L"\n\n\n\t\t\tДобро пожаловать!\n\n\t\t\tЕдимАд\n\n";
 		std::wcout << L"Введите логин или \"exit\" для выхода: ";
 		Getline(login);
 		if (login == L"exit" || login == L"Exit")
@@ -96,169 +95,133 @@ bool Logout()
 			Err();
 		}
 
+	}
+}
 
+static void ShowStorageAction()
+{
+	ShowStorage();
+	system("pause");
+}
+
+static void SellingAction() { if (sizeSt > 0) { Selling(); } else { Err(); } }
+static void AddProductAction() { if (sizeSt > 0) { AddProduct(); } else { Err(); } }
+static void RemoveProductAction() { if (sizeSt > 0) { RemoveProduct(); } else { Err(); } }
+static void ChangePriceAction() { if (sizeSt > 0) { ChangePrice(); } else { Err(); } }
+
+static void RunMenu(const std::wstring* titles, const MenuAction* actions, size_t count)
+{
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+
+		for (size_t i = 0; i < count; i++)
+		{
+			std::wcout << i + 1 << L". " << titles[i] << L"\n";
+		}
+		std::wcout << L"0. Выход\n\n";
+		std::wcout << L"Ввод: ";
+		Getline(choose);
+
+		if (choose == L"0")
+		{
+			if (Logout())
+			{
+				return;
+			}
+		}
+		else if (choose.size() == 1 && choose[0] >= L'1' && static_cast<size_t>(choose[0] - L'0') <= count)
+		{
+			size_t index = static_cast<size_t>(choose[0] - L'0') - 1;
+			actions[index]();
+		}
+		else
+		{
+			Err();
+		}
 	}
 }
 
 void SuperAdminMenu()
 {
-	std::wstring choose;
-	while (true)
+	const std::wstring titles[] =
 	{
-		system("cls");
+		L"Начать продажу",
+		L"Показать склад",
+		L"Пополнить товары",
+		L"Списать товары",
+		L"Изменить цены",
+		L"Редактировать склад",
+		L"Редактировать сотрудников",
+		L"Отчёт о прибыли"
+	};
 
-		std::wcout << L"1. Начать продажу\n";
-		std::wcout << L"2. Показать склад\n";
-		std::wcout << L"3. Пополнить товары\n";
-		std::wcout << L"4. Списать товары\n";
-		std::wcout << L"5. Изменить цены\n";
-		std::wcout << L"6. Редактировать склад\n";
-		std::wcout << L"7. Редактировать сотрудников\n";
-		std::wcout << L"8. Отчёт о прибыли\n";
-		std::wcout << L"0 Выход\n\n";
-		std::wcout << L"Ввод: ";
-		Getline(choose);
+	const MenuAction actions[] =
+	{
+		SellingAction,
+		ShowStorageAction,
+		AddProductAction,
+		RemoveProductAction,
+		ChangePriceAction,
+		ChangeStorage,
+		ChangeAccounts,
+		ShowIncome
+	};
 
-		if (choose == L"1" && sizeSt > 0)
-		{
-			Selling();
-		}
-		else if (choose == L"2") // Показать склад
-		{
-			ShowStorage(); system("pause");
-		}
-		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
-		{
-			AddProduct();
-		}
-		else if (choose == L"4")
-		{
-			RemoveProduct();
-		}
-		else if (choose == L"5" && sizeSt > 0)
-		{
-			ChangePrice();
-		}
-		else if (choose == L"6")
-		{
-			ChangeStorage();
-		}
-		else if (choose == L"7")
-		{
-			ChangeAccounts();
-		}
-		else if (choose == L"8")
-		{
-			ShowIncome();
-		}
-		else if (choose == L"0")
-		{
-			if (Logout())
-			{
-				break;
-			}
-		}
-		else
-		{
-			Err();
-		}
-	}
+	static_assert(sizeof(titles) / sizeof(titles[0]) == sizeof(actions) / sizeof(actions[0]),
+		"Количество названий и функций в меню должно совпадать");
+
+	RunMenu(titles, actions, sizeof(actions) / sizeof(actions[0]));
 }
 
 void AdminMenu()
 {
-	std::wstring choose;
-	while (true)
+	const std::wstring titles[] =
 	{
-		system("cls");
+		L"Начать продажу",
+		L"Показать склад",
+		L"Пополнить товары",
+		L"Списать товары",
+		L"Редактировать сотрудников",
+		L"Отчёт о прибыли"
+	};
 
-		std::wcout << L"1. Начать продажу\n";
-		std::wcout << L"2. Показать склад\n";
-		std::wcout << L"3. Пополнить товары\n";
-		std::wcout << L"4. Списать товары\n";
-		std::wcout << L"5. Редактировать сотрудников\n";
-		std::wcout << L"6. Отчёт о прибыли\n";
-		std::wcout << L"0 Выход\n\n";
-		std::wcout << L"Ввод: ";
-		Getline(choose);
+	const MenuAction actions[] =
+	{
+		SellingAction,
+		ShowStorageAction,
+		AddProductAction,
+		RemoveProductAction,
+		ChangeAccounts,
+		ShowIncome
+	};
 
-		if (choose == L"1" && sizeSt > 0)
-		{
-			Selling();
-		}
-		else if (choose == L"2") // Показать склад
-		{
-			ShowStorage();
-			system("pause");
-		}
-		else if (choose == L"3" && sizeSt > 0) // Пополнить товары
-		{
-			AddProduct();
-		}
-		else if (choose == L"4" && sizeSt > 0)
-		{
-			RemoveProduct();
-		}
-		else if (choose == L"5")
-		{
-			ChangeAccounts();
-		}
-		else if (choose == L"6")
-		{
-			ShowIncome();
-		}
-		else if (choose == L"0")
-		{
-			if (Logout())
-			{
-				break;
-			}
-		}
-		else
-		{
-			Err();
-		}
-	}
+	static_assert(sizeof(titles) / sizeof(titles[0]) == sizeof(actions) / sizeof(actions[0]),
+		"Количество названий и функций в меню должно совпадать");
+
+	RunMenu(titles, actions, sizeof(actions) / sizeof(actions[0]));
 }
 
 void UserMenu()
 {
-	std::wstring choose;
-	while (true)
+	const std::wstring titles[] =
 	{
-		system("cls");
+		L"Начать продажу",
+		L"Показать склад",
+		L"Отчёт о прибыли"
+	};
 
-		std::wcout << L"1. Начать продажу\n";
-		std::wcout << L"2. Показать склад\n";
-		std::wcout << L"3. Отчёт о прибыли\n";
-		std::wcout << L"4 Выход\n\n";
-		std::wcout << L"Ввод: ";
-		Getline(choose);
+	const MenuAction actions[] =
+	{
+		SellingAction,
+		ShowStorageAction,
+		ShowIncome
+	};
 
-		if (choose == L"1" && sizeSt > 0)
-		{
-			Selling();
-		}
-		else if (choose == L"2") // Показать склад
-		{
-			ShowStorage();
-			system("pause");
-		}
-		else if (choose == L"3")
-		{
-			ShowIncome();
-		}
-		else if (choose == L"4")
-		{
-			if (Logout())
-			{
-				break;
-			}
-		}
-		else
-		{
-			Err();
-		}
-	}
+	static_assert(sizeof(titles) / sizeof(titles[0]) == sizeof(actions) / sizeof(actions[0]),
+		"Количество названий и функций в меню должно совпадать");
+
+	RunMenu(titles, actions, sizeof(actions) / sizeof(actions[0]));
 }
 // снаряжение для барбекю
