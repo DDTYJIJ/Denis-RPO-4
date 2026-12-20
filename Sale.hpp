@@ -20,4 +20,9 @@ void PrintCheck(const double& totalSum);
 void CheckArrDeleter();
 void ShowIncome();
 
+double VolumeDiscountPercent(double sum);
+double BarbecueSetDiscountPercent();
+double ApplyDiscounts(double sum);
+void PrintDiscounts(double sum);
+
 #endif // !_Sale_HPP_

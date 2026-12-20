@@ -1,4 +1,5 @@
 #include "Sale.hpp"
+#include <cmath>
 
 size_t checkSize = 0;
 size_t* idArrCheck = nullptr;
@@ -20,7 +21,7 @@ void Selling()
 	std::wstring chooseId, chooseCount, choose, chooseMoney;
 	bool isSellingBegin = false;
 	size_t count = 0;
-	double totalSum = 0.0, money = 0.0;
+	double totalSum = 0.0, payable = 0.0, money = 0.0;
 
 	while (true)
 	{
@@ -38,6 +39,7 @@ void Selling()
 		{
 			while (true)
 			{
+				payable = ApplyDiscounts(totalSum);
 				system("cls");
 				PrintCheck(totalSum);
 				std::wcout << L"Потвердить покупку?\n1 - Da\n2 - Добавить ещё товары\n3 - Отмена покупки\n\n";
@@ -57,12 +59,12 @@ void Selling()
 							if (IsNumber(chooseMoney))
 							{
 								money = std::stod(chooseMoney);
-								if (money < totalSum)
+								if (money < payable)
 								{
 									std::wcout << L"Недостаточно средств!\n";
 									Sleep(1000);
 								}
-								else if (money - totalSum > cashBox)
+								else if (money - payable > cashBox)
 								{
 									std::wcout << L"Нет возможности выдать сдачу. Повторите попытку\n";
 									Sleep(1000);
@@ -71,11 +73,11 @@ void Selling()
 								{
 									std::wcout << L"Принято: " << money << L"\n";
 									Sleep(400);
-									std::wcout << L"Оплата прошла успешно. Сдача " << money - totalSum << L" рублей\n\n";
+									std::wcout << L"Оплата прошла успешно. Сдача " << money - payable << L" рублей\n\n";
 									system("pause");
-									cashBox += totalSum;
-									cashIncome += totalSum;
-									salesArr[currentId] += totalSum;
+									cashBox += payable;
+									cashIncome += payable;
+									salesArr[currentId] += payable;
 									for (size_t i = 0; i < checkSize; i++)
 									{
 										currentStorageSize -= countArrCheck[i];
@@ -117,8 +119,8 @@ void Selling()
 									}
 									std::wcout << L"\n\nОплата прошла успешно\n\n";
 									Sleep(1400);
-									nonCashIncome += totalSum;
-									salesArr[currentId] += totalSum;
+									nonCashIncome += payable;
+									salesArr[currentId] += payable;
 									for (size_t i = 0; i < checkSize; i++)
 									{
 										currentStorageSize -= countArrCheck[i];
@@ -153,8 +155,8 @@ void Selling()
 							Sleep(600);
 							return;
 
-				}
-					
+						}
+
 					}
 				}
 				else if (choose == L"2")
@@ -169,7 +171,7 @@ void Selling()
 					}
 					CheckArrDeleter();
 					std::wcout << L"Отмена покупки\n";
-					Sleep(600);					
+					Sleep(600);
 					return;
 
 				}
@@ -179,8 +181,8 @@ void Selling()
 				}
 			}
 
-			
-			
+
+
 		}
 		else if (IsNumber(chooseId))
 		{
@@ -221,14 +223,14 @@ void Selling()
 							priceArrCheck[checkSize - 1] = priceArr[id];
 							totalPriceArrCheck[checkSize - 1] = count * priceArr[id];
 							countArr[id] -= count;
-							totalSum += count + priceArr[id];
+							totalSum += count * priceArr[id];
 						}
 						else
 						{
 							countArrCheck[checkId] += count;
 							totalPriceArrCheck[checkId] += count * priceArr[id];
 							countArr[id] -= count;
-							totalSum += count + priceArr[id];
+							totalSum += count * priceArr[id];
 						}
 
 						std::wcout << L"Товар добавлен в чек\n";
@@ -256,7 +258,10 @@ void PrintCheck(const double& totalSum)
 			<< L"\t" << std::fixed << std::setprecision(2) << priceArrCheck[i] << L"\t\t"
 			<< countArrCheck[i] << L"\t\t" << totalPriceArrCheck[i] << L"\n";
 	}
-	std::wcout << L"\n\nИтого к оплате: " << totalSum << L"\n\n";
+	std::wcout << std::fixed << std::setprecision(2);
+	std::wcout << L"\n\nСумма: " << totalSum << L"\n";
+	PrintDiscounts(totalSum);
+	std::wcout << L"Итого к оплате: " << ApplyDiscounts(totalSum) << L"\n\n";
 }
 
 void CheckArrDeleter()
@@ -272,6 +277,7 @@ void CheckArrDeleter()
 	countArrCheck = nullptr;
 	priceArrCheck = nullptr;
 	totalPriceArrCheck = nullptr;
+	checkSize = 0;
 	return;
 }
 
@@ -280,10 +286,108 @@ void ShowIncome()
 	system("cls");
 	std::wcout << L"Наличные в кассе: " << cashBox << L"\n";
 	std::wcout << L"Доход за безналичный расчёт: " << nonCashIncome << L"\n";
-	std::wcout << L"Доход за наличный расчёт: " << cashIncome  << L"\n\n";
+	std::wcout << L"Доход за наличный расчёт: " << cashIncome << L"\n\n";
 	std::wcout << L"Ваши продажи: " << salesArr[currentId] << L"\n";
-	std::wcout << L"Ваша премия: " << salesArr[currentId] * 0.00000001<< L"\n";
+	std::wcout << L"Ваша премия: " << salesArr[currentId] * 0.00000001 << L"\n";
 	std::wcout << L"Ваши штрафы: " << fineArr[currentId] << L"\n\n";
 	std::wcout << L"Общий доход смены: " << cashIncome + nonCashIncome << L"\n\n";
 	system("pause");
+}
+
+double VolumeDiscountPercent(double sum)
+{
+	if (sum >= 15000)
+	{
+		return 10.0;
+	}
+	if (sum >= 5000)
+	{
+		return 5.0;
+	}
+	return 0.0;
+}
+
+static std::wstring ToLowerRu(std::wstring text)
+{
+	for (size_t i = 0; i < text.size(); i++)
+	{
+		if ((text[i] >= 0x0410 && text[i] <= 0x042F) || (text[i] >= L'A' && text[i] <= L'Z'))
+		{
+			text[i] += 32;
+		}
+	}
+	return text;
+}
+
+static bool NameStartsWithAny(const std::wstring& name, const std::wstring* prefixes, size_t prefixCount)
+{
+	std::wstring lowerName = ToLowerRu(name);
+	for (size_t i = 0; i < prefixCount; i++)
+	{
+		if (lowerName.compare(0, prefixes[i].size(), prefixes[i]) == 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+double BarbecueSetDiscountPercent()
+{
+	const std::wstring grill[] = { L"мангал" };
+	const std::wstring skewers[] = { L"шампур" };
+	const std::wstring coal[] = { L"угл", L"угол" };
+	const std::wstring meat[] = { L"мясо", L"куриц", L"свинин", L"говяд" };
+
+	bool hasGrill = false, hasSkewers = false, hasCoal = false, hasMeat = false;
+
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		if (NameStartsWithAny(nameArrCheck[i], grill, 1))
+		{
+			hasGrill = true;
+		}
+		if (NameStartsWithAny(nameArrCheck[i], skewers, 1))
+		{
+			hasSkewers = true;
+		}
+		if (NameStartsWithAny(nameArrCheck[i], coal, 2))
+		{
+			hasCoal = true;
+		}
+		if (NameStartsWithAny(nameArrCheck[i], meat, 4))
+		{
+			hasMeat = true;
+		}
+	}
+
+	if (hasGrill && hasSkewers && hasCoal && hasMeat)
+	{
+		return 10.0;
+	}
+	return 0.0;
+}
+
+double ApplyDiscounts(double sum)
+{
+	double percent = VolumeDiscountPercent(sum) + BarbecueSetDiscountPercent();
+	double result = sum - sum * percent / 100.0;
+	return std::round(result * 100.0) / 100.0;
+}
+
+void PrintDiscounts(double sum)
+{
+	double volumePercent = VolumeDiscountPercent(sum);
+	double setPercent = BarbecueSetDiscountPercent();
+
+	if (volumePercent > 0)
+	{
+		std::wcout << L"Скидка за объём покупки (" << static_cast<int>(volumePercent) << L"%): -"
+			<< sum * volumePercent / 100.0 << L"\n";
+	}
+	if (setPercent > 0)
+	{
+		std::wcout << L"Скидка на комплект для барбекю (" << static_cast<int>(setPercent) << L"%): -"
+			<< sum * setPercent / 100.0 << L"\n";
+	}
 }
