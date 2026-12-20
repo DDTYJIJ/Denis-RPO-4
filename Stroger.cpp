@@ -755,3 +755,76 @@ void ChangeStorageLimits()
 
 	}
 }
+
+void CreateNewStorage()
+{
+	delete[] idArr;
+	delete[] nameArr;
+	delete[] countArr;
+	delete[] priceArr;
+	idArr = nullptr;
+	nameArr = nullptr;
+	countArr = nullptr;
+	priceArr = nullptr;
+	sizeSt = 0;
+	currentStorageSize = 0;
+	InStorageCreated = true;
+
+	system("cls");
+	std::wcout << L"Создание нового склада\n\n";
+	std::wcout << L"Добавляйте товары по одному.\n";
+	std::wcout << L"Чтобы закончить создание склада, введите \"exit\".\n\n";
+	system("pause");
+
+	AddNewProduct();
+
+	system("cls");
+	if (sizeSt == 0)
+	{
+		std::wcout << L"Склад создан пустым\n";
+		std::wcout << L"Товары можно добавить позже в меню \"Редактировать склад\"\n\n";
+	}
+	else
+	{
+		std::wcout << L"Склад создан\n";
+		std::wcout << L"Товаров: " << sizeSt << L"\n";
+		std::wcout << L"Заполненность склада: " << currentStorageSize << L" из "
+			<< maxStorageSize << L"\n\n";
+	}
+	Sleep(2500);
+}
+
+void ChooseStorage()
+{
+	if (InStorageCreated)
+	{
+		return;
+	}
+
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+
+		std::wcout << L"Выбор склада\n\n";
+		std::wcout << L"1 - Использовать готовый склад\n";
+		std::wcout << L"2 - Создать новый пустой склад\n\n";
+		std::wcout << L"Ввод: ";
+		Getline(choose);
+
+		if (choose == L"1")
+		{
+			CreateStorage();
+			return;
+		}
+		else if (choose == L"2")
+		{
+			CreateNewStorage();
+			return;
+		}
+		else
+		{
+			Err();
+		}
+	}
+}

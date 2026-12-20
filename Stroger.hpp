@@ -19,6 +19,8 @@ extern size_t currentStorageSize;
 extern double maxPrice;
 
 void CreateStorage(int mode = 0);
+void CreateNewStorage();
+void ChooseStorage();
 void ShowStorage(int mode = 0);
 void AddProduct();
 void RemoveProduct();
